@@ -1,5 +1,12 @@
 # Pseudo-LiDAR Tree Analysis
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP-URL.streamlit.app)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Chandanakamesh123/Trees)
+
+**Live demo:** [https://YOUR-APP-URL.streamlit.app](https://7jdxefgygmzs23wtwecx5z.streamlit.app/)
+
+Upload a top-down tree photo, enter your soil test results and a target year, and the app shows the tree count and the estimated increase or decrease. No installation needed. *(If the app is asleep, click "Yes, get this app back up" and wait a minute.)*
+
 Estimate depth from a **single RGB image**, convert it into a **pseudo-LiDAR 3D point cloud**, and use a **canopy height model (CHM)** to count individual trees and project stand growth.
 
 **Pipeline:**
@@ -50,6 +57,51 @@ How it works:
 
 The soil ranges follow general guidance, but the weights and growth/decline rates are **assumptions** you can change in the sidebar. For real predictions, upload a CSV of measured data (columns `pH, Moisture, Nitrogen, Phosphorus, Potassium, Organic_Carbon, growth_rate`).
 
+## Deployment
+
+The web app is deployed on **Streamlit Community Cloud** directly from this repository (`main` branch, entry file `app.py`). Every push to `main` redeploys it automatically. The deployment installs only the lightweight `requirements.txt`; the depth model and 3D point cloud (`requirements-full.txt`) are used by the command-line pipeline.
+
+To deploy your own copy: fork this repo, sign in at share.streamlit.io with GitHub, click **Create app**, choose the repo, branch `main`, main file `app.py`, and deploy.
+
+## Run in GitHub Codespaces
+
+Step-by-step commands to run the web app from a fresh Codespace:
+
+```bash
+# 1. Go to the project and get the latest code
+cd /workspaces/Trees
+git pull
+
+# 2. Create and activate a virtual environment
+python -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+
+# 3. Install system libraries
+sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0
+
+# 4. Install the Python libraries (web app only)
+pip uninstall -y opencv-python 2>/dev/null
+pip install streamlit numpy scipy opencv-python-headless scikit-image scikit-learn pandas
+
+# 5. Check that the project files load
+ls src
+python -c "from src.soil_model import soil_report; from src.analysis import analyze_image; print('OK')"
+
+# 6. Start the app
+streamlit run app.py --server.enableCORS false --server.enableXsrfProtection false
+```
+
+Then open the **Ports** tab, find port **8501**, and click the globe icon to open the app in your browser.
+
+**Optional: depth map.** To enable the "Show MiDaS depth map" checkbox, stop the app (Ctrl+C), install PyTorch, and start it again:
+
+```bash
+pip install torch torchvision timm --index-url https://download.pytorch.org/whl/cpu
+```
+
+The first depth run downloads the model and asks you to trust the MiDaS repositories; type `y` when prompted.
+
 ## Installation
 
 ```bash
@@ -57,7 +109,8 @@ git clone https://github.com/Chandanakamesh123/Trees.git
 cd Trees
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt        # web app only (lightweight)
+pip install -r requirements-full.txt   # also the depth model and 3D point cloud (command-line pipeline)
 ```
 
 ## Usage
