@@ -3,7 +3,7 @@
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP-URL.streamlit.app)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Chandanakamesh123/Trees)
 
-**Live demo:** (https://7jdxefgygmzs23wtwecx5z.streamlit.app/)
+**Live demo:** https://7jdxefgygmzs23wtwecx5z.streamlit.app/
 
 Upload a top-down tree photo, enter your soil test results and a target year, and the app shows the tree count and the estimated increase or decrease. No installation needed. *(If the app is asleep, click "Yes, get this app back up" and wait a minute.)*
 
