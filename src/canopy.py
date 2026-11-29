@@ -10,6 +10,20 @@ def chm_from_depth(depth):
     return (depth.max() - depth).astype(np.float32)
 
 
+def chm_from_intensity(image_bgr, clip_limit=2.0):
+    """Canopy-height proxy from image brightness (top-down photos).
+
+    In nadir imagery, tree crowns are brighter than the shadows between them, so a
+    contrast-enhanced grayscale image works as a pseudo canopy surface for treetop
+    detection. This is an *intensity* proxy, not a real height measurement.
+    """
+    import cv2
+
+    gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY)
+    clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=(8, 8))
+    return clahe.apply(gray).astype(np.float32)
+
+
 def chm_from_points(xyz, resolution=1.0, ground_percentile=5):
     """Rasterise an (N, 3) point array (x, y, z) into a CHM using the max z per cell.
 
